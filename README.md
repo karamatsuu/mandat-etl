@@ -76,7 +76,9 @@ Azure SQL’da tekshirish uchun `python etl.py --load` buyrug‘ini ikki marta b
 python -m unittest discover -v
 ```
 
-Testlar kichik sun’iy CSV fayllaridan foydalanadi. Tranzaksiya, takroriy yuklash va xatodan qaytish SQLite test bazasida tekshiriladi. SQL Server’ga xos jadval yaratish va ODBC ulanishi uchun alohida Azure tekshiruvi kerak.
+10 ta avtomatik test kichik sun’iy CSV fayllari va vaqtinchalik SQLite bazasidan foydalanadi. Ular orasida qayta yuklash va xato yuz berganda avvalgi ma’lumotlarni tiklash sinovlari bor.
+
+[SQL Server sinovi](https://github.com/karamatsuu/mandat-etl/actions/runs/50519683390) to‘liq arxivni ODBC orqali vaqtinchalik SQL Server Express LocalDB bazasiga ikki marta yukladi. Har ikkala safar ham jadvalda 1 088 341 ta qator qoldi. Sinovni takrorlash uchun GitHub’da **Actions → Mandat SQL Server check → Run workflow** ni tanlang. Bu sinov Azure bazasiga ulanmaydi.
 
 ### Ulanishdagi xatolar
 
@@ -89,7 +91,7 @@ Testlar kichik sun’iy CSV fayllaridan foydalanadi. Tranzaksiya, takroriy yukla
 
 ## 2-topshiriq
 
-**[To‘rtta SQL so‘rovi](analysis.sql)** · [Jadvalni tekshirish](verify.sql)
+**[To‘rtta SQL so‘rovi](analysis.sql)** · [SQL Server sinovi va natijalari](https://github.com/karamatsuu/mandat-etl/actions/runs/50519683390/job/155882021242) · [Jadvalni tekshirish](verify.sql)
 
 SSMS yoki Azure SQL Query Editor’da `dbo.abituriyent_2024` jadvali yuklangan bazani tanlang va `analysis.sql` faylini ishga tushiring. Har bir so‘rovni alohida ham bajarish mumkin. Uchinchi so‘rovda `DECLARE` qatorini ham tanlang.
 
@@ -128,7 +130,7 @@ SSMS yoki Azure SQL Query Editor’da `dbo.abituriyent_2024` jadvali yuklangan b
 |---|---|---|---|---:|
 | A. M. R. | Farg‘ona davlat universiteti | O‘zbekcha | Kunduzgi | **196,90** |
 
-**Xulosa.** Ushbu shartlarga mos eng yuqori ball 196,90 bo‘lib, uni bir abituriyent olgan. Arxivda uning boshqa tanlov bo‘yicha ham o‘qishga kirgani qayd etilmagan.
+**Xulosa.** Farg‘ona davlat universitetining kunduzgi Iqtisodiyot yo‘nalishida 196,90 ball olgan abituriyentning arxivda qabul yozuvi yo‘q. Bu natijaning o‘zi qabul qilinmaslik sababini ko‘rsatmaydi.
 
 Ochiq jadvalda faqat bosh harflar keltirildi. SQL natijasining `F.I.SH` ustunida manbadagi familiya va initsiallar chiqadi.
 
@@ -141,4 +143,4 @@ Ochiq jadvalda faqat bosh harflar keltirildi. SQL natijasining `F.I.SH` ustunida
 | O‘zbekcha | 250 864 | 25 712 | **10,25%** |
 | Ruscha | 29 056 | 1 469 | **5,06%** |
 
-**Xulosa.** O‘zbek tilidagi guruhda grant olganlar ulushi rus tilidagi guruhga qaraganda **5,19 foiz punktiga yuqori**. Bu kuzatilgan qabul natijasi bo‘lib, undan ajratilgan kvotalar sonini yoki tilning mustaqil ta’sirini aniqlab bo‘lmaydi.
+**Xulosa.** O‘zbek tilidagi guruhda grant olganlar ulushi rus tilidagi guruhga qaraganda **5,19 foiz punktiga yuqori**. Bu farqdan ajratilgan grant kvotalari sonini yoki ta’lim tilining mustaqil ta’sirini aniqlab bo‘lmaydi.
