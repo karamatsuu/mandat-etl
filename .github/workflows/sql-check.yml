@@ -11,10 +11,10 @@ jobs:
     env:
       PYTHONUTF8: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Install dependencies and run unit tests
@@ -23,9 +23,12 @@ jobs:
           python -m unittest discover -v
       - name: Start a temporary SQL Server instance
         run: |
-          $localdb = Get-ChildItem "$env:ProgramFiles\Microsoft SQL Server\*\LocalDB\Binn\SqlLocalDB.exe" |
-            Sort-Object FullName -Descending | Select-Object -First 1
-          if (!$localdb) { throw 'SqlLocalDB.exe not found' }
-          & $localdb.FullName create MandatCheck -s
+          $localdb = (Get-Command SqlLocalDB.exe -ErrorAction SilentlyContinue).Source
+          if (!$localdb) {
+            $localdb = Get-ChildItem "$env:ProgramFiles\Microsoft SQL Server" -Recurse -Filter SqlLocalDB.exe |
+              Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+          }
+          if (!$localdb) { throw 'No SQL Server LocalDB installation found' }
+          & $localdb create MandatCheck -s
       - name: Load the archive twice and check all four queries
         run: python check_analysis.py
